@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1 - Teclado númerico</title>
+    <!-- los pongo aqui  por ser algo pequeño que hacer -->
+     <style>
+        /*defino aqui  el tamaño estandard de la tecla de 100x100*/
+    .tecla {
+        width: 100px;
+        height: 100px;
+        background-color: darkcyan;
+        margin: 10px;
+        color: white;
+        font-size: 5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+    <h1 id="titulo">Ejercicio 1 - Teclado númerico</h1>
+    <div id="contenedor">
+            <!-- Aquí es dónde ira el teclado. -->
+    </div>
+   
+    <script>
+ // 1. Seleccionamos el contenedor y le ponemos display flex + flex-wrap
+let contenedor = document.getElementById("contenedor");
+contenedor.style.display = "flex";
+contenedor.style.flexWrap = "wrap";
+contenedor.style.width = "360px";
+
+// 2. Función reutilizable para crear cada tecla
+function crearTecla(numero) {
+    let div = document.createElement("div");
+    div.className = "tecla";
+    div.textContent = numero;
+    contenedor.appendChild(div);
+}
+
+// 3. Bucle para crear las teclas del 1 al 9
+for (let i = 1; i <= 9; i++) {
+    crearTecla(i);
+}
+
+// 4. Tecla del 0 (más ancha, ocupa el doble)
+let cero = document.createElement("div");
+cero.className = "tecla";
+cero.textContent = "0";
+cero.style.width = "220px"; // ocupa el espacio de dos teclas + margin
+contenedor.appendChild(cero);
+    </script>
+ </body>
+</html>
